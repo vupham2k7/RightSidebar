@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --surface-rail: #0F0F10;
+  --surface-panel: #19191B;
+  --surface-raised: #232325;
+  --ink-primary: #EDEDED;
+  --ink-secondary: #A1A1A6;
+  --ink-muted: #85858B;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --accent-primary: #3B82F6;
+  --state-hover: rgba(237, 237, 237, 0.06);
+  --state-active: rgba(237, 237, 237, 0.10);
+  --state-focus-ring: #3B82F6;
+  --status-positive: #4CC38A;
+  --radius-small: 6px;
+  --font-ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --surface-rail: #F4F4F5;
+  --surface-panel: #FFFFFF;
+  --surface-raised: #F4F4F5;
+  --ink-primary: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --border-hairline: rgba(23, 23, 23, 0.08);
+  --accent-primary: #2563EB;
+  --state-hover: rgba(23, 23, 23, 0.05);
+  --state-active: rgba(23, 23, 23, 0.09);
+  --state-focus-ring: #2563EB;
+  --status-positive: #16A34A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-rail);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 400;
+}
+.bar {
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  border-left: 1px solid var(--border-hairline);
+}
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.live-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--status-positive);
+}
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.icon-btn:hover { background: var(--state-hover); color: var(--ink-primary); }
+.icon-btn:active { transform: scale(0.96); }
+.icon-btn:focus-visible { outline: 2px solid var(--state-focus-ring); outline-offset: -2px; }
+.icon-btn[data-active="true"] { color: var(--accent-primary); background: var(--state-active); }
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shield-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 20px;
+  text-align: right;
+  padding-right: 4px;
+}
+.loading-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loading-line[data-loading="true"] { opacity: 1; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="title-group">
+    <span class="live-indicator" title="Kept alive in memory"></span>
+    <span class="title" id="page-title">Gemini</span>
+  </div>
+  <div class="actions">
+    <span class="shield-count" id="blocked-count" title="Blocked ad requests">0</span>
+    <button class="icon-btn" id="btn-back" title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-forward" title="Forward" aria-label="Forward">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-reload" title="Reload" aria-label="Reload">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-mobile" title="Toggle mobile view" aria-label="Toggle mobile view">
+      <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-mute" title="Toggle mute" aria-label="Toggle mute">
+      <svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-pin" title="Pin workspace" aria-label="Pin workspace">
+      <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-open" title="Open in browser" aria-label="Open in browser">
+      <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-collapse" title="Collapse sidebar" aria-label="Collapse sidebar">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="19" y2="19"/><path d="M11 7l5 5-5 5"/><line x1="4" y1="12" x2="16" y2="12"/></svg>
+    </button>
+  </div>
+  <div class="loading-line" id="loading-line" data-loading="false"></div>
+</header>
+<script>
+const post = (msg) => window.chrome?.webview?.postMessage(JSON.stringify(msg));
+document.getElementById('btn-back').addEventListener('click', () => post({ cmd: 'nav_back' }));
+document.getElementById('btn-forward').addEventListener('click', () => post({ cmd: 'nav_forward' }));
+document.getElementById('btn-reload').addEventListener('click', () => post({ cmd: 'nav_reload' }));
+document.getElementById('btn-mobile').addEventListener('click', () => post({ cmd: 'toggle_mobile' }));
+document.getElementById('btn-mute').addEventListener('click', () => post({ cmd: 'toggle_mute' }));
+document.getElementById('btn-pin').addEventListener('click', () => post({ cmd: 'toggle_pin' }));
+document.getElementById('btn-open').addEventListener('click', () => post({ cmd: 'open_external' }));
+document.getElementById('btn-collapse').addEventListener('click', () => post({ cmd: 'collapse' }));
+
+window.__rsUpdateTopbar = (s) => {
+  document.documentElement.dataset.theme = s.dark ? 'dark' : 'light';
+  document.getElementById('page-title').textContent = s.title || 'RightSidebar';
+  document.getElementById('blocked-count').textContent = String(s.blocked ?? 0);
+  document.getElementById('loading-line').dataset.loading = String(!!s.loading);
+  document.getElementById('btn-mobile').dataset.active = String(!!s.mobile);
+  document.getElementById('btn-mute').dataset.active = String(!!s.muted);
+  document.getElementById('btn-pin').dataset.active = String(!!s.pinned);
+};
+post({ cmd: 'ready', view: 'topbar' });
+</script>
+</body>
+</html>

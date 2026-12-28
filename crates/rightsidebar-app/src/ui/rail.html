@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --surface-canvas: #141415;
+  --surface-rail: #0F0F10;
+  --surface-panel: #19191B;
+  --surface-raised: #232325;
+  --ink-primary: #EDEDED;
+  --ink-secondary: #A1A1A6;
+  --ink-muted: #85858B;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --action-primary-bg: #EDEDED;
+  --action-primary-ink: #0F0F10;
+  --accent-primary: #3B82F6;
+  --state-hover: rgba(237, 237, 237, 0.06);
+  --state-active: rgba(237, 237, 237, 0.10);
+  --state-focus-ring: #3B82F6;
+  --status-positive: #4CC38A;
+  --status-danger: #E5484D;
+  --radius-control: 8px;
+  --font-ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --surface-canvas: #FAFAFA;
+  --surface-rail: #F4F4F5;
+  --surface-panel: #FFFFFF;
+  --surface-raised: #F4F4F5;
+  --ink-primary: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --border-hairline: rgba(23, 23, 23, 0.08);
+  --action-primary-bg: #171717;
+  --action-primary-ink: #FAFAFA;
+  --accent-primary: #2563EB;
+  --state-hover: rgba(23, 23, 23, 0.05);
+  --state-active: rgba(23, 23, 23, 0.09);
+  --state-focus-ring: #2563EB;
+  --status-positive: #16A34A;
+  --status-danger: #DC2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-rail);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+}
+.rail {
+  width: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  border-left: 1px solid var(--border-hairline);
+}
+.divider {
+  width: 24px;
+  height: 1px;
+  background: var(--border-hairline);
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+.scroll {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar { display: none; }
+.rail-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rail-btn:hover {
+  background: var(--state-hover);
+  color: var(--ink-primary);
+}
+.rail-btn:active { transform: scale(0.96); }
+.rail-btn:focus-visible {
+  outline: 2px solid var(--state-focus-ring);
+  outline-offset: -2px;
+}
+.rail-btn[data-active="true"] {
+  background: var(--state-active);
+  color: var(--ink-primary);
+  border-color: var(--border-hairline);
+}
+.rail-btn[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+}
+.rail-btn[data-pinned="true"] { color: var(--accent-primary); }
+.live-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--status-positive);
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rail-btn[data-running="true"] .live-dot { opacity: 1; }
+.rail-btn img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.rail-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mono-mark {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.rail-btn[data-active="true"] .mono-mark { color: var(--ink-primary); }
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="RightSidebar">
+  <div class="group" id="top-host"></div>
+  <div class="divider"></div>
+  <div class="scroll" id="items-host"></div>
+  <div class="divider"></div>
+  <div class="group">
+    <button class="rail-btn" id="btn-add" title="Add shortcut" aria-label="Add shortcut">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="rail-btn" id="btn-pin" title="Pin workspace" aria-label="Pin workspace">
+      <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+    </button>
+    <button class="rail-btn" id="btn-vault" title="Password vault" aria-label="Password vault">
+      <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M17 6l3 3"/><path d="M14 9l2 2"/></svg>
+    </button>
+    <button class="rail-btn" id="btn-settings" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-1.9 1.9-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V20h-2.7v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-1.9-1.9.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H4v-2.7h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1L7.1 5l.1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V4h2.7v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1L17.5 7l-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1H20v2.7h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</nav>
+<script>
+const post = (msg) => window.chrome?.webview?.postMessage(JSON.stringify(msg));
+document.getElementById('btn-add').addEventListener('click', () => post({ cmd: 'open_add' }));
+document.getElementById('btn-pin').addEventListener('click', () => post({ cmd: 'toggle_pin' }));
+document.getElementById('btn-vault').addEventListener('click', () => post({ cmd: 'open_vault' }));
+document.getElementById('btn-settings').addEventListener('click', () => post({ cmd: 'open_settings' }));
+
+function iconFor(item) {
+  if (item.type === 'folder') {
+    return `<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`;
+  }
+  const id = (item.id || '').toLowerCase();
+  if (id === 'gemini') {
+    return `<svg viewBox="0 0 24 24"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>`;
+  }
+  const host = (() => { try { return new URL(item.url).hostname; } catch { return ''; } })();
+  if (host) {
+    return `<img alt="" src="https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><span class="mono-mark" style="display:none">${(item.title||'?')[0].toUpperCase()}</span>`;
+  }
+  return `<span class="mono-mark">${(item.title||'?')[0].toUpperCase()}</span>`;
+}
+
+function makeButton(item, state) {
+  const btn = document.createElement('button');
+  btn.className = 'rail-btn';
+  btn.title = item.title || 'Shortcut';
+  btn.setAttribute('aria-label', item.title || 'Shortcut');
+  btn.dataset.active = String(state.panelOpen && state.activeId === item.id);
+  btn.dataset.running = String((state.runningIds || []).includes(item.id));
+  btn.innerHTML = `${iconFor(item)}<span class="live-dot"></span>`;
+  btn.addEventListener('click', () => {
+    if (item.type === 'folder') {
+      post({ cmd: 'toggle_folder', id: item.id });
+    } else {
+      post({ cmd: 'open_shortcut', id: item.id });
+    }
+  });
+  return btn;
+}
+
+window.__rsUpdateState = (state) => {
+  document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
+  document.getElementById('btn-pin').dataset.pinned = String(!!state.pinned);
+
+  const topHost = document.getElementById('top-host');
+  const itemsHost = document.getElementById('items-host');
+  topHost.innerHTML = '';
+  itemsHost.innerHTML = '';
+
+  const items = state.items || [];
+  for (const item of items) {
+    if (item.is_system_pinned) {
+      topHost.appendChild(makeButton(item, state));
+      continue;
+    }
+    itemsHost.appendChild(makeButton(item, state));
+    if (item.type === 'folder' && item.expanded && Array.isArray(item.children)) {
+      for (const child of item.children) {
+        itemsHost.appendChild(makeButton(child, state));
+      }
+    }
+  }
+};
+post({ cmd: 'ready', view: 'rail' });
+</script>
+</body>
+</html>

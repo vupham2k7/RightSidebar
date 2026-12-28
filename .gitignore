@@ -1,0 +1,6 @@
+/target
+/pgo-data
+*.tmp
+*.pdb
+*.proptest-regressions
+/SHA256SUMS.txt

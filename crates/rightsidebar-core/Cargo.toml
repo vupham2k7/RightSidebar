@@ -1,0 +1,14 @@
+[package]
+name = "rightsidebar-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Safe Rust core engine for RightSidebar: config, ad blocker, password vault, presets, and design tokens"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
