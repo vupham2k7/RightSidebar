@@ -8,13 +8,13 @@
       name="description"
       content="A 480 KB native Rust right-edge AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault."
     />
-    <meta name="theme-color" content="#0B0D10" id="meta-theme-color" />
+    <meta name="theme-color" content="#0b0d10" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -33,26 +33,29 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0D10");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f5f7fa" : "#0b0d10");
       })();
     </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top">
           <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <line x1="16" y1="3" x2="16" y2="21" stroke="currentColor" stroke-width="1.5" />
-            <line x1="18.5" y1="8" x2="19.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            <line x1="18.5" y1="12" x2="19.5" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <rect x="2" y="3" width="20" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="16" y1="3" x2="16" y2="21" stroke="currentColor" stroke-width="1.6" />
+            <line x1="18.5" y1="8" x2="19.5" y2="8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="18.5" y1="12" x2="19.5" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
           <span>RightSidebar</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
           <a class="nav-link" href="#benchmarks">Benchmarks</a>
+          <a class="nav-link" href="#appbar">AppBar Mode</a>
           <a class="nav-link" href="#capabilities">Capabilities</a>
           <a class="nav-link" href="#build">Build</a>
           <a class="nav-link" href="#faq">FAQ</a>
@@ -66,21 +69,46 @@
           <a class="btn btn-primary btn-sm" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">
             Download
           </a>
+          <button
+            class="btn btn-secondary btn-sm menu-btn"
+            id="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#appbar">AppBar Mode</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#build">Build</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top" class="rs-main">
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
+            <p class="hero-kicker tabular">Win32 · Rust · v2.0.0</p>
             <h1 class="hero-title" data-word-reveal>Dock web apps to the right edge of Windows 11</h1>
             <p class="hero-sub">
               Native Rust AppBar sidebar with live WebView2 pages, built-in ad blocking, and a local DPAPI password vault in a single 480 KB executable.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12" />
                   <path d="M7 10l5 5 5-5" />
                   <path d="M4 20h16" />
@@ -88,23 +116,34 @@
                 <span>Download for Windows</span>
               </a>
               <a class="btn btn-secondary" href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
                 </svg>
                 <span>Star on GitHub</span>
               </a>
             </div>
-            <p class="hero-meta tabular">v2.0.0 · Windows 10/11 (x64) · 480 KB · MIT</p>
+            <p class="hero-meta tabular">Windows 10/11 (x64) · 480 KB · 23.3 MB RAM · MIT</p>
           </div>
 
           <div class="preview-shell">
-            <div class="preview-tabs" role="tablist" aria-label="App screenshots">
-              <button class="preview-tab is-active" role="tab" type="button" data-src="assets/app-dark.png" data-alt="RightSidebar docked in dark mode running on Windows 11" aria-selected="true">Dark</button>
-              <button class="preview-tab" role="tab" type="button" data-src="assets/app-light.png" data-alt="RightSidebar docked in light mode running on Windows 11" aria-selected="false">Light</button>
-              <button class="preview-tab" role="tab" type="button" data-src="assets/app-settings.png" data-alt="RightSidebar Settings window running on Windows 11" aria-selected="false">Settings</button>
+            <div class="preview-bar">
+              <div class="preview-tabs" role="tablist" aria-label="App screenshots">
+                <span class="tab-indicator" aria-hidden="true"></span>
+                <button class="preview-tab is-active" role="tab" type="button" data-src="assets/app-dark.png" data-alt="RightSidebar docked in dark mode running on Windows 11" aria-selected="true">Dark</button>
+                <button class="preview-tab" role="tab" type="button" data-src="assets/app-light.png" data-alt="RightSidebar docked in light mode running on Windows 11" aria-selected="false">Light</button>
+                <button class="preview-tab" role="tab" type="button" data-src="assets/app-settings.png" data-alt="RightSidebar Settings window running on Windows 11" aria-selected="false">Settings</button>
+              </div>
+              <span class="preview-hint tabular">Alt+S</span>
             </div>
             <div class="preview-stage">
-              <img id="preview-img" class="preview-img" src="assets/app-dark.png" alt="RightSidebar docked in dark mode running on Windows 11" />
+              <img
+                id="preview-img"
+                class="preview-img"
+                src="assets/app-dark.png"
+                alt="RightSidebar docked in dark mode running on Windows 11"
+                width="488"
+                height="900"
+              />
             </div>
           </div>
         </div>
@@ -141,26 +180,72 @@
             </div>
           </div>
 
-          <div class="compare-card">
+          <div class="compare-card" id="compare-bars">
             <div class="bar-row">
               <span class="bar-name">C# (.NET 8 WPF) output</span>
-              <div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div>
+              <div class="bar-track"><div class="bar-fill muted" style="--scale: 1"></div></div>
               <span class="bar-val tabular">2.75 MB</span>
             </div>
             <div class="bar-row">
               <span class="bar-name">Rust standalone executable</span>
-              <div class="bar-track"><div class="bar-fill accent" style="width: 17.5%;"></div></div>
+              <div class="bar-track"><div class="bar-fill accent" style="--scale: 0.175"></div></div>
               <span class="bar-val tabular">480 KB</span>
             </div>
             <div class="bar-row">
               <span class="bar-name">5,000 CSV rows parsed</span>
-              <div class="bar-track"><div class="bar-fill accent" style="width: 28%;"></div></div>
+              <div class="bar-track"><div class="bar-fill accent" style="--scale: 0.28"></div></div>
               <span class="bar-val tabular">11.1 ms</span>
             </div>
             <div class="bar-row">
               <span class="bar-name">1,000 JSON config exports</span>
-              <div class="bar-track"><div class="bar-fill accent" style="width: 19%;"></div></div>
+              <div class="bar-track"><div class="bar-fill accent" style="--scale: 0.19"></div></div>
               <span class="bar-val tabular">7.4 ms</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="appbar" class="section">
+        <div class="container appbar-grid">
+          <div>
+            <span class="section-kicker">Signature behavior</span>
+            <h2 class="section-title">Pin vs overlay, demonstrated</h2>
+            <p class="section-sub">
+              In Pin mode, RightSidebar registers a native Win32 AppBar so maximized windows resize cleanly beside it. Switch to Overlay to float above your work and dismiss with Alt+S.
+            </p>
+            <div class="mode-switch" role="tablist" aria-label="Docking mode simulator">
+              <span class="mode-indicator" aria-hidden="true"></span>
+              <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="pin">Pin (AppBar)</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="overlay">Overlay (Float)</button>
+            </div>
+            <p class="mode-caption" id="mode-caption">Maximized window yields right edge space via SHAppBarMessage.</p>
+          </div>
+
+          <div class="desk-sim" id="desk-sim" data-mode="pin" aria-label="Interactive Windows desktop edge simulation">
+            <div class="sim-chrome">
+              <span class="sim-label tabular">1920 × 1080 workspace</span>
+              <span class="sim-state tabular" id="sim-state">SHAppBarMessage · Reserved</span>
+            </div>
+            <div class="sim-screen">
+              <div class="sim-app">
+                <div class="sim-app-bar">
+                  <span>Active editor window</span>
+                  <span class="tabular" id="sim-width-label">1520 px</span>
+                </div>
+                <div class="sim-app-body">
+                  <span class="sim-line w-70"></span>
+                  <span class="sim-line w-90"></span>
+                  <span class="sim-line w-55"></span>
+                  <span class="sim-line w-80"></span>
+                </div>
+              </div>
+              <div class="sim-dock">
+                <span class="sim-dock-title">Sidebar</span>
+                <span class="sim-dock-item"></span>
+                <span class="sim-dock-item"></span>
+                <span class="sim-dock-item"></span>
+                <span class="sim-dock-foot tabular">400 px</span>
+              </div>
             </div>
           </div>
         </div>
@@ -178,7 +263,7 @@
             <article class="cap-card">
               <div class="cap-head">
                 <span class="cap-title-group">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M7 9h.01M11 9h6M7 13h10" />
                   </svg>
@@ -192,7 +277,7 @@
             <article class="cap-card">
               <div class="cap-head">
                 <span class="cap-title-group">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 17v5" />
                     <path d="M9 3h6l1 7 3 3H5l3-3 1-7z" />
                   </svg>
@@ -206,7 +291,7 @@
             <article class="cap-card">
               <div class="cap-head">
                 <span class="cap-title-group">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
                   </svg>
                   <span>Built-in ad blocker</span>
@@ -219,7 +304,7 @@
             <article class="cap-card">
               <div class="cap-head">
                 <span class="cap-title-group">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="8" cy="15" r="4" />
                     <path d="M10.8 12.2L20 3" />
                     <path d="M17 6l3 3" />
@@ -247,8 +332,9 @@
 cd RightSidebar
 cargo test --workspace
 cargo build --release</pre>
-            <button class="btn btn-secondary btn-sm" type="button" id="copy-cmd">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-copy" type="button" id="copy-cmd">Copy</button>
           </div>
+          <span id="copy-live" class="sr-only" aria-live="polite"></span>
         </div>
       </section>
 
