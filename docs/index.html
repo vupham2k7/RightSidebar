@@ -1,228 +1,316 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RightSidebar for Windows 11</title>
-  <meta name="description" content="A 480 KB native Rust right-edge AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="3" width="20" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="16" y1="3" x2="16" y2="21" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="18.5" y1="8" x2="19.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="18.5" y1="12" x2="19.5" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>RightSidebar</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link hide-mobile" href="#performance">Performance</a>
-        <a class="nav-link hide-mobile" href="#usage">Usage</a>
-        <a class="nav-link hide-mobile" href="https://github.com/vupham2k7/RightSidebar">GitHub</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
-          <svg class="icon" viewBox="0 0 24 24" id="theme-icon">
-            <circle cx="12" cy="12" r="4"/>
-            <line x1="12" y1="2" x2="12" y2="5"/>
-            <line x1="12" y1="19" x2="12" y2="22"/>
-            <line x1="2" y1="12" x2="5" y2="12"/>
-            <line x1="19" y1="12" x2="22" y2="12"/>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RightSidebar for Windows 11</title>
+    <meta
+      name="description"
+      content="A 480 KB native Rust right-edge AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault."
+    />
+    <meta name="theme-color" content="#0B0D10" id="meta-theme-color" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        var saved = null;
+        try {
+          saved = localStorage.getItem("rightsidebar_theme");
+        } catch (e) {}
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0D10");
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="16" y1="3" x2="16" y2="21" stroke="currentColor" stroke-width="1.5" />
+            <line x1="18.5" y1="8" x2="19.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="18.5" y1="12" x2="19.5" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
-        </button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">Download</a>
-      </nav>
-    </div>
-  </header>
+          <span>RightSidebar</span>
+        </a>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1 class="hero-title">Dock web apps to the right edge of Windows 11</h1>
-          <p class="hero-copy">Native Rust AppBar sidebar with live WebView2 pages, built-in ad blocking, and a local DPAPI password vault in a single 480 KB executable.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12"/>
-                <path d="M7 10l5 5 5-5"/>
-                <path d="M4 20h16"/>
-              </svg>
-              <span>Download for Windows</span>
-            </a>
-            <a class="btn" href="https://github.com/vupham2k7/RightSidebar">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>
-              </svg>
-              <span>Star on GitHub</span>
-            </a>
-          </div>
-          <p class="hero-meta tabular">v2.0.0 for Windows 10 and 11 (x64), 480 KB, MIT license</p>
-        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="#benchmarks">Benchmarks</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#build">Build</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <a class="nav-link" href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
 
-        <div class="preview-shell">
-          <div class="preview-tabs" role="tablist" aria-label="App screenshots">
-            <button class="preview-tab" role="tab" type="button" data-src="assets/app-dark.png" data-alt="RightSidebar docked in dark mode running on Windows 11" aria-selected="true">Dark</button>
-            <button class="preview-tab" role="tab" type="button" data-src="assets/app-light.png" data-alt="RightSidebar docked in light mode running on Windows 11" aria-selected="false">Light</button>
-            <button class="preview-tab" role="tab" type="button" data-src="assets/app-settings.png" data-alt="RightSidebar Settings window running on Windows 11" aria-selected="false">Settings</button>
-          </div>
-          <div class="preview-stage">
-            <img class="preview-img" id="preview-img" src="assets/app-dark.png" alt="RightSidebar docked in dark mode running on Windows 11">
-          </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary btn-sm" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+            Light
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">
+            Download
+          </a>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="section" id="performance">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Measured Rust rewrite</h2>
-          <p class="section-sub">Migrated from C# (.NET 8 WPF) to a native Win32 Rust binary with a 100% safe core engine.</p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Standalone binary</span>
-            <span class="stat-value tabular">480 KB</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Working set at launch</span>
-            <span class="stat-value tabular">23.3 MB</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">100,000 ad checks</span>
-            <span class="stat-value tabular">19.9 ms</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Unsafe blocks in core</span>
-            <span class="stat-value tabular">0</span>
-          </div>
-        </div>
-
-        <div class="compare-card">
-          <div class="bar-row">
-            <span class="bar-name">C# (.NET 8 WPF) output</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-            <span class="bar-val tabular">2.75 MB</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-name">Rust standalone executable</span>
-            <div class="bar-track"><div class="bar-fill accent" style="width: 17.5%;"></div></div>
-            <span class="bar-val tabular">480 KB</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-name">5,000 CSV rows parsed</span>
-            <div class="bar-track"><div class="bar-fill accent" style="width: 28%;"></div></div>
-            <span class="bar-val tabular">11.1 ms</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-name">1,000 JSON config exports</span>
-            <div class="bar-track"><div class="bar-fill accent" style="width: 19%;"></div></div>
-            <span class="bar-val tabular">7.4 ms</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="usage">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">How to use RightSidebar</h2>
-          <p class="section-sub">Download the executable, run it once, and control everything from the right edge or keyboard.</p>
-        </div>
-
-        <div class="usage-grid">
-          <article class="card">
-            <div class="card-head">
-              <div class="card-title-group">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2"/>
-                  <line x1="7" y1="9" x2="7" y2="9"/>
-                  <line x1="11" y1="9" x2="17" y2="9"/>
+    <main id="top" class="container-lines">
+      <section class="hero corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-word-reveal>Dock web apps to the right edge of Windows 11</h1>
+            <p class="hero-sub">
+              Native Rust AppBar sidebar with live WebView2 pages, built-in ad blocking, and a local DPAPI password vault in a single 480 KB executable.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="M7 10l5 5 5-5" />
+                  <path d="M4 20h16" />
                 </svg>
-                <span>Global shortcuts</span>
-              </div>
-              <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">S</kbd></span>
-            </div>
-            <p class="card-body">Toggle the sidebar panel from any Windows app with Alt S, or jump straight to the pinned top assistant with Alt G.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <div class="card-title-group">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 17v5"/>
-                  <path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/>
+                <span>Download for Windows</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
                 </svg>
-                <span>Pin or overlay</span>
-              </div>
+                <span>Star on GitHub</span>
+              </a>
             </div>
-            <p class="card-body">Pin uses native Windows AppBar reservation to shrink maximized windows beside the sidebar. Unpin lets it float over your work.</p>
-          </article>
+            <p class="hero-meta tabular">v2.0.0 · Windows 10/11 (x64) · 480 KB · MIT</p>
+          </div>
 
-          <article class="card">
-            <div class="card-head">
-              <div class="card-title-group">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
-                </svg>
-                <span>Built-in ad blocker</span>
-              </div>
+          <div class="preview-shell">
+            <div class="preview-tabs" role="tablist" aria-label="App screenshots">
+              <button class="preview-tab is-active" role="tab" type="button" data-src="assets/app-dark.png" data-alt="RightSidebar docked in dark mode running on Windows 11" aria-selected="true">Dark</button>
+              <button class="preview-tab" role="tab" type="button" data-src="assets/app-light.png" data-alt="RightSidebar docked in light mode running on Windows 11" aria-selected="false">Light</button>
+              <button class="preview-tab" role="tab" type="button" data-src="assets/app-settings.png" data-alt="RightSidebar Settings window running on Windows 11" aria-selected="false">Settings</button>
             </div>
-            <p class="card-body">Blocks ad domains and YouTube ad telemetry inside WebView2 without touching video streams or sign-in hosts.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <div class="card-title-group">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="8" cy="15" r="4"/>
-                  <path d="M10.8 12.2L20 3"/>
-                  <path d="M17 6l3 3"/>
-                </svg>
-                <span>Local DPAPI vault</span>
-              </div>
+            <div class="preview-stage">
+              <img id="preview-img" class="preview-img" src="assets/app-dark.png" alt="RightSidebar docked in dark mode running on Windows 11" />
             </div>
-            <p class="card-body">Import Chrome, Edge, or Bitwarden CSV files directly into Windows DPAPI encrypted storage on your own machine.</p>
-          </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="source">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Build from source</h2>
-          <p class="section-sub">Requires Rust stable on Windows with the Edge WebView2 Runtime installed.</p>
+      <section id="benchmarks" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Benchmarks</span>
+            <h2 class="section-title">Measured Rust rewrite</h2>
+            <p class="section-sub">Migrated from C# (.NET 8 WPF) to a native Win32 Rust binary with a 100% safe core engine.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Standalone binary</span>
+              <span class="stat-value tabular">480 KB</span>
+              <span class="stat-delta">vs 2.75 MB .NET 8 WPF</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Working set at launch</span>
+              <span class="stat-value tabular">23.3 MB</span>
+              <span class="stat-delta">Idle Win32 host process</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">100,000 ad checks</span>
+              <span class="stat-value tabular">19.9 ms</span>
+              <span class="stat-delta">Local host filter engine</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Unsafe blocks in core</span>
+              <span class="stat-value tabular">0</span>
+              <span class="stat-delta">Memory-safe core logic</span>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <div class="bar-row">
+              <span class="bar-name">C# (.NET 8 WPF) output</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div>
+              <span class="bar-val tabular">2.75 MB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Rust standalone executable</span>
+              <div class="bar-track"><div class="bar-fill accent" style="width: 17.5%;"></div></div>
+              <span class="bar-val tabular">480 KB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">5,000 CSV rows parsed</span>
+              <div class="bar-track"><div class="bar-fill accent" style="width: 28%;"></div></div>
+              <span class="bar-val tabular">11.1 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">1,000 JSON config exports</span>
+              <div class="bar-track"><div class="bar-fill accent" style="width: 19%;"></div></div>
+              <span class="bar-val tabular">7.4 ms</span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="code-card">
-          <pre id="build-cmd">git clone https://github.com/vupham2k7/RightSidebar.git
+      <section id="capabilities" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Capabilities</span>
+            <h2 class="section-title">How to use RightSidebar</h2>
+            <p class="section-sub">Download the executable, run it once, and control everything from the right edge or keyboard.</p>
+          </div>
+
+          <div class="cap-grid">
+            <article class="cap-card">
+              <div class="cap-head">
+                <span class="cap-title-group">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M7 9h.01M11 9h6M7 13h10" />
+                  </svg>
+                  <span>Global shortcuts</span>
+                </span>
+                <span class="keys"><kbd>Alt</kbd><kbd>S</kbd></span>
+              </div>
+              <p class="cap-body">Toggle the sidebar panel from any Windows app with Alt+S, or jump straight to the pinned top assistant with Alt+G.</p>
+            </article>
+
+            <article class="cap-card">
+              <div class="cap-head">
+                <span class="cap-title-group">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 17v5" />
+                    <path d="M9 3h6l1 7 3 3H5l3-3 1-7z" />
+                  </svg>
+                  <span>Pin or overlay</span>
+                </span>
+                <span class="cap-meta">Win32 AppBar</span>
+              </div>
+              <p class="cap-body">Pin uses native Windows AppBar reservation to shrink maximized windows beside the sidebar. Unpin lets it float over your work.</p>
+            </article>
+
+            <article class="cap-card">
+              <div class="cap-head">
+                <span class="cap-title-group">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
+                  </svg>
+                  <span>Built-in ad blocker</span>
+                </span>
+                <span class="cap-meta">Host filter</span>
+              </div>
+              <p class="cap-body">Blocks ad domains and YouTube ad telemetry inside WebView2 without touching video streams or sign-in hosts.</p>
+            </article>
+
+            <article class="cap-card">
+              <div class="cap-head">
+                <span class="cap-title-group">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="15" r="4" />
+                    <path d="M10.8 12.2L20 3" />
+                    <path d="M17 6l3 3" />
+                  </svg>
+                  <span>Local DPAPI vault</span>
+                </span>
+                <span class="cap-meta">Encrypted</span>
+              </div>
+              <p class="cap-body">Import Chrome, Edge, or Bitwarden CSV files directly into Windows DPAPI encrypted storage on your own machine.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="build" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Source</span>
+            <h2 class="section-title">Build from source</h2>
+            <p class="section-sub">Requires Rust stable on Windows with the Edge WebView2 Runtime installed.</p>
+          </div>
+
+          <div class="code-card">
+            <pre id="build-cmd">git clone https://github.com/vupham2k7/RightSidebar.git
 cd RightSidebar
 cargo test --workspace
 cargo build --release</pre>
-          <button class="btn btn-sm" type="button" id="copy-cmd">Copy</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="copy-cmd">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section corner-squares">
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">FAQ</span>
+            <h2 class="section-title">Common questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does RightSidebar require Edge WebView2 Runtime?</summary>
+              <p>Yes. Windows 11 includes the Evergreen WebView2 Runtime by default. Using the system runtime keeps the standalone executable at 480 KB instead of bundling Chromium.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How are imported passwords protected?</summary>
+              <p>All vault entries are encrypted with the Windows Data Protection API (DPAPI) scoped to your current Windows user account. Nothing leaves your machine.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the difference between Pin and Overlay mode?</summary>
+              <p>Pin registers a native Win32 AppBar so maximized windows resize cleanly beside the sidebar. Overlay floats the sidebar above active windows and dismisses quickly with Alt+S.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why might Windows SmartScreen warn on first launch?</summary>
+              <p>The release binary is not code-signed with an EV certificate. The entire project is MIT-licensed open source, so you can inspect the code or build it locally with Cargo.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container cta-inner">
+          <div>
+            <h2 class="cta-title">Ready to dock your workflow</h2>
+            <p class="cta-sub">Single 480 KB Windows binary. MIT licensed. Zero telemetry.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/vupham2k7/RightSidebar/releases/latest/download/RightSidebar.exe">Download RightSidebar.exe</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>RightSidebar · MIT License · Built by Vu Pham</span>
+        <div class="footer-links">
+          <a href="https://vupham2k7.github.io/" target="_blank" rel="noreferrer">Portfolio</a>
+          <a href="https://github.com/vupham2k7/RightSidebar/releases/latest" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://github.com/vupham2k7/RightSidebar/issues" target="_blank" rel="noreferrer">Issues</a>
+          <a href="https://github.com/vupham2k7/RightSidebar" target="_blank" rel="noreferrer">Source</a>
         </div>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>RightSidebar, MIT License</span>
-      <div class="footer-links">
-        <a href="https://github.com/vupham2k7/RightSidebar/releases/latest">Releases</a>
-        <a href="https://github.com/vupham2k7/RightSidebar/issues">Issues</a>
-        <a href="https://github.com/vupham2k7/RightSidebar">Source</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
