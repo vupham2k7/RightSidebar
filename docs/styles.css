@@ -232,22 +232,29 @@ button {
   background-color: var(--surface);
 }
 
-/* Word reveal */
-html.js .word-reveal[data-word-reveal]:not(.is-ready) {
-  opacity: 0;
+/* Safe instant-visible heading */
+.word-reveal {
+  opacity: 1;
+  visibility: visible;
 }
 
 .word-reveal__word {
   display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  transition-delay: calc(var(--word-index) * 0.06s);
-}
-
-.word-reveal.is-visible .word-reveal__word {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Distinct Win32 desktop-edge shell (no container rails) */
+.rs-main {
+  background-color: var(--bg);
+}
+
+.preview-shell {
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background-color: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.55);
 }
 
 /* Hero */

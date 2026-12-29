@@ -9,6 +9,8 @@
       content="A 480 KB native Rust right-edge AppBar sidebar for Windows 11 with WebView2 keep-alive pooling, built-in ad blocking, and a local DPAPI password vault."
     />
     <meta name="theme-color" content="#0B0D10" id="meta-theme-color" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -68,10 +70,8 @@
       </div>
     </header>
 
-    <main id="top" class="container-lines">
-      <section class="hero corner-squares">
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
+    <main id="top" class="rs-main">
+      <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
             <h1 class="hero-title" data-word-reveal>Dock web apps to the right edge of Windows 11</h1>
@@ -110,9 +110,7 @@
         </div>
       </section>
 
-      <section id="benchmarks" class="section corner-squares">
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
+      <section id="benchmarks" class="section">
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">Benchmarks</span>
@@ -168,9 +166,7 @@
         </div>
       </section>
 
-      <section id="capabilities" class="section corner-squares">
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
+      <section id="capabilities" class="section">
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">Capabilities</span>
@@ -238,9 +234,7 @@
         </div>
       </section>
 
-      <section id="build" class="section corner-squares">
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
+      <section id="build" class="section">
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">Source</span>
@@ -258,9 +252,7 @@ cargo build --release</pre>
         </div>
       </section>
 
-      <section id="faq" class="section corner-squares">
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
+      <section id="faq" class="section">
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">FAQ</span>
